@@ -2,13 +2,15 @@
 """Servidor local para Entre cartas. Ollama acessível somente pela máquina."""
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 import json, random, time, urllib.request, urllib.error, os
-ROOT=os.path.dirname(os.path.abspath(__file__)); MODEL='qwen3:4b-instruct'
+ROOT=os.path.dirname(os.path.abspath(__file__))
+MODEL=os.environ.get('OLLAMA_MODEL','qwen3:4b-instruct').strip() or 'qwen3:4b-instruct'
+OLLAMA_URL=os.environ.get('OLLAMA_HOST','http://127.0.0.1:11434').rstrip('/')
 CARDS=json.load(open(os.path.join(ROOT,'cards.json'),encoding='utf-8'))
 GUIDE=open(os.path.join(ROOT,'reading-guide.txt'),encoding='utf-8').read().split('Referências consultadas')[0]
 SPREADS={s['id']:s for s in json.load(open(os.path.join(ROOT,'spreads.json'),encoding='utf-8'))}
 def ollama(messages,max_tokens=1800):
  body=json.dumps({'model':MODEL,'messages':messages,'stream':False,'options':{'temperature':0.55,'num_predict':max_tokens,'num_ctx':12288}}).encode()
- req=urllib.request.Request('http://127.0.0.1:11434/api/chat',data=body,headers={'Content-Type':'application/json'})
+ req=urllib.request.Request(OLLAMA_URL+'/api/chat',data=body,headers={'Content-Type':'application/json'})
  start=time.perf_counter()
  with urllib.request.urlopen(req,timeout=600) as r:data=json.loads(r.read())
  elapsed=round(time.perf_counter()-start,2)
@@ -49,4 +51,5 @@ class Handler(SimpleHTTPRequestHandler):
   data=json.dumps(obj,ensure_ascii=False).encode();self.send_response(status);self.send_header('Content-Type','application/json; charset=utf-8');self.send_header('Content-Length',str(len(data)));self.end_headers();self.wfile.write(data)
  def log_message(self,fmt,*args):print(self.log_date_time_string(),fmt%args,flush=True)
 if __name__=='__main__':
- os.chdir(ROOT);print('Entre cartas em http://127.0.0.1:8765 — use Ctrl+C para encerrar',flush=True);ThreadingHTTPServer(('127.0.0.1',8765),Handler).serve_forever()
+ host=os.environ.get('APP_HOST','127.0.0.1');port=int(os.environ.get('PORT','8765'))
+ os.chdir(ROOT);print(f'Entre cartas em http://{host}:{port} — modelo {MODEL} — use Ctrl+C para encerrar',flush=True);ThreadingHTTPServer((host,port),Handler).serve_forever()
