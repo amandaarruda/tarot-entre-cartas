@@ -1,0 +1,168 @@
+{
+  "modelo": "qwen3:4b-instruct",
+  "backend": "Ollama local",
+  "temperatura": 0.4,
+  "seed": 42,
+  "limite_saida_tokens": 220,
+  "warmup_excluido": true,
+  "medido_em": "2026-11-30T23:52:18-03:00",
+  "experimento": "3 tiragens fixas; comparação de pergunta vaga vs contextualizada; seis inferências",
+  "resultados": [
+    {
+      "caso": "caso-1",
+      "tipo_pergunta": "vaga",
+      "pergunta": "O que as cartas dizem para mim?",
+      "cartas": [
+        {
+          "posicao": "situação atual",
+          "carta": "O Eremita",
+          "significado": "introspecção, busca interior, necessidade de pausa"
+        },
+        {
+          "posicao": "desafio",
+          "carta": "Dois de Ouros",
+          "significado": "equilíbrio entre demandas, adaptação, administração do tempo"
+        },
+        {
+          "posicao": "possível caminho",
+          "carta": "Oito de Ouros",
+          "significado": "prática, aperfeiçoamento, progresso gradual"
+        }
+      ],
+      "texto": "Sua pergunta — \"O que as cartas dizem para mim?\" — é um convite à reflexão. O Eremita indica que você está em um momento de silêncio interior, buscando significado em si mesmo. Os Dois de Ouros mostram que você enfrenta uma divisão entre o que quer fazer e o que precisa fazer, exigindo equilíbrio. O Oito de Ouros revela que o progresso não é rápido, mas surgirá por meio de ações diárias e repetidas. Não é um destino, mas um caminho.  \n\nE então: o que você faz hoje para se conectar com esse ritmo interno?",
+      "segundos": 6.47,
+      "prompt_tokens": 217,
+      "completion_tokens": 145
+    },
+    {
+      "caso": "caso-1",
+      "tipo_pergunta": "contextualizada",
+      "pergunta": "Estou tentando conciliar mestrado e iniciação científica e sinto que não consigo avançar bem nos dois. Como posso organizar minhas prioridades nas próximas semanas?",
+      "cartas": [
+        {
+          "posicao": "situação atual",
+          "carta": "O Eremita",
+          "significado": "introspecção, busca interior, necessidade de pausa"
+        },
+        {
+          "posicao": "desafio",
+          "carta": "Dois de Ouros",
+          "significado": "equilíbrio entre demandas, adaptação, administração do tempo"
+        },
+        {
+          "posicao": "possível caminho",
+          "carta": "Oito de Ouros",
+          "significado": "prática, aperfeiçoamento, progresso gradual"
+        }
+      ],
+      "texto": "Você está em um momento de busca interior — o Eremita indica que o que você realmente precisa é pausar para escutar seu próprio ritmo. As duas cartas de Ouros mostram que o desafio não é falta de capacidade, mas sim a distribuição do tempo entre duas demandas que, por natureza, exigem foco diferente. O Oito de Ouros sugere que o progresso não é sobre avançar rápido, mas sobre praticar com consistência.  \n\nComo você pode definir, nas próximas semanas, o que realmente importa no que você faz — e o que pode esperar?",
+      "segundos": 6.08,
+      "prompt_tokens": 252,
+      "completion_tokens": 136
+    },
+    {
+      "caso": "caso-2",
+      "tipo_pergunta": "vaga",
+      "pergunta": "O que as cartas dizem para mim?",
+      "cartas": [
+        {
+          "posicao": "situação atual",
+          "carta": "A Lua",
+          "significado": "incerteza, percepção incompleta, imaginação"
+        },
+        {
+          "posicao": "desafio",
+          "carta": "Rainha de Espadas",
+          "significado": "clareza, análise crítica, comunicação direta"
+        },
+        {
+          "posicao": "possível caminho",
+          "carta": "Seis de Paus",
+          "significado": "reconhecimento, confiança, avanço visível"
+        }
+      ],
+      "texto": "Sua pergunta — \"O que as cartas dizem para mim?\" — é um convite à reflexão, não à resposta final. A Lua revela que você está vivendo em um momento de sensibilidade, onde o que você vê pode ser moldado pela emoção, não pela realidade. A Rainha de Espadas indica que, com intenção clara e fala direta, você pode desvendar o que está em jogo. O Seis de Paus sugere que o avanço não é rápido, mas se constrói com confiança e reconhecimento do outro. O que as cartas mostram é um caminho de autoconsciência — não de destino, mas de escolha.  \nE você, hoje, está pronto para ouvir o que o silêncio diz?",
+      "segundos": 7.5,
+      "prompt_tokens": 210,
+      "completion_tokens": 175
+    },
+    {
+      "caso": "caso-2",
+      "tipo_pergunta": "contextualizada",
+      "pergunta": "Tenho uma apresentação importante em duas semanas e estou insegura se meu trabalho está pronto. O que posso fazer para me preparar melhor sem buscar aprovação o tempo todo?",
+      "cartas": [
+        {
+          "posicao": "situação atual",
+          "carta": "A Lua",
+          "significado": "incerteza, percepção incompleta, imaginação"
+        },
+        {
+          "posicao": "desafio",
+          "carta": "Rainha de Espadas",
+          "significado": "clareza, análise crítica, comunicação direta"
+        },
+        {
+          "posicao": "possível caminho",
+          "carta": "Seis de Paus",
+          "significado": "reconhecimento, confiança, avanço visível"
+        }
+      ],
+      "texto": "Você está em um momento de incerteza — a Lua revela que sua percepção ainda é influenciada por pensamentos internos, imaginações e emoções. A Rainha de Espadas indica que você tem o potencial de analisar com clareza e falar com firmeza, mas precisa usar essa força para se guiar, não para buscar aprovação. O Seis de Paus mostra que o progresso será visível quando você confiar no seu trabalho, mesmo sem validação externa.  \n\nO que você pode fazer agora? Como você se sente ao olhar para o que já construiu?",
+      "segundos": 6.29,
+      "prompt_tokens": 240,
+      "completion_tokens": 137
+    },
+    {
+      "caso": "caso-3",
+      "tipo_pergunta": "vaga",
+      "pergunta": "O que as cartas dizem para mim?",
+      "cartas": [
+        {
+          "posicao": "situação atual",
+          "carta": "Quatro de Copas",
+          "significado": "desânimo, contemplação, dificuldade de notar oportunidades"
+        },
+        {
+          "posicao": "desafio",
+          "carta": "Cavaleiro de Paus",
+          "significado": "impulso, pressa, energia pouco direcionada"
+        },
+        {
+          "posicao": "possível caminho",
+          "carta": "Temperança",
+          "significado": "equilíbrio, paciência, integração gradual"
+        }
+      ],
+      "texto": "Você está em um momento de desânimo — o Quatro de Copas mostra que o que você vê é limitado, como se estivesse parado diante de uma porta fechada. O Cavaleiro de Paus revela um desejo de avançar com impulso, mas sem direção clara, como se estivesse correndo sem saber para onde. A Temperança oferece uma alternativa: equilíbrio entre o que você sente e o que precisa fazer. Não é sobre seguir um caminho certo, mas sobre escolher um passo pequeno, consciente, hoje.  \n\nE se, ao invés de esperar o momento perfeito, você começar com uma ação simples — como conversar com alguém de confiança — o que você perceberia?",
+      "segundos": 7.64,
+      "prompt_tokens": 214,
+      "completion_tokens": 176
+    },
+    {
+      "caso": "caso-3",
+      "tipo_pergunta": "contextualizada",
+      "pergunta": "Estou pensando em aceitar um projeto extra, mas já estou cansada. Como avaliar se isso combina com minhas prioridades atuais antes de decidir?",
+      "cartas": [
+        {
+          "posicao": "situação atual",
+          "carta": "Quatro de Copas",
+          "significado": "desânimo, contemplação, dificuldade de notar oportunidades"
+        },
+        {
+          "posicao": "desafio",
+          "carta": "Cavaleiro de Paus",
+          "significado": "impulso, pressa, energia pouco direcionada"
+        },
+        {
+          "posicao": "possível caminho",
+          "carta": "Temperança",
+          "significado": "equilíbrio, paciência, integração gradual"
+        }
+      ],
+      "texto": "Você está em um momento de desânimo (Quatro de Copas), onde o cansaço faz com que as oportunidades pareçam distantes. O desafio de aceitar o projeto parece impulsionado por energia rápida (Cavaleiro de Paus), sem direção clara. A possibilidade de um caminho mais equilibrado (Temperança) sugere que a decisão não é sobre aceitar ou recusar, mas sobre como integrar o projeto com seu ritmo atual.  \n\nO que você pode fazer agora? Como você define \"prioridades\" quando está cansada — com base no que realmente alivia seu esforço, não apenas no que parece importante?",
+      "segundos": 6.66,
+      "prompt_tokens": 241,
+      "completion_tokens": 149
+    }
+  ]
+}
