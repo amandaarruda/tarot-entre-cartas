@@ -5,12 +5,12 @@ import json, random, time, urllib.request, urllib.error, os
 ROOT=os.path.dirname(os.path.abspath(__file__)); MODEL='qwen3:4b-instruct'
 CARDS=json.load(open(os.path.join(ROOT,'cards.json'),encoding='utf-8'))
 GUIDE=open(os.path.join(ROOT,'reading-guide.txt'),encoding='utf-8').read().split('Referências consultadas')[0]
-POSITIONS=['onde você está','o que pede atenção','um movimento possível']
+SPREADS={s['id']:s for s in json.load(open(os.path.join(ROOT,'spreads.json'),encoding='utf-8'))}
 def ollama(messages,max_tokens=1800):
- body=json.dumps({'model':MODEL,'messages':messages,'stream':False,'options':{'temperature':0.55,'num_predict':max_tokens,'num_ctx':8192}}).encode()
+ body=json.dumps({'model':MODEL,'messages':messages,'stream':False,'options':{'temperature':0.55,'num_predict':max_tokens,'num_ctx':12288}}).encode()
  req=urllib.request.Request('http://127.0.0.1:11434/api/chat',data=body,headers={'Content-Type':'application/json'})
  start=time.perf_counter()
- with urllib.request.urlopen(req,timeout=300) as r:data=json.loads(r.read())
+ with urllib.request.urlopen(req,timeout=600) as r:data=json.loads(r.read())
  elapsed=round(time.perf_counter()-start,2)
  with open(os.path.join(ROOT,'local-evidence.jsonl'),'a',encoding='utf-8') as log:log.write(json.dumps({'timestamp':time.strftime('%Y-%m-%dT%H:%M:%S%z'),'model':MODEL,'seconds':elapsed,'messages':messages,'response':data},ensure_ascii=False)+'\n')
  return data['message']['content'].replace('/no_think','').strip(),elapsed,data.get('prompt_eval_count'),data.get('eval_count')
@@ -23,17 +23,20 @@ class Handler(SimpleHTTPRequestHandler):
  def do_POST(self):
   try:
    d=json.loads(self.rfile.read(int(self.headers.get('Content-Length','0')))); cards=[next(c for c in CARDS if c['id']==cid) for cid in d.get('cards',[])]
-   if len(cards)!=3 or len(set(c['id'] for c in cards))!=3:return self.send_json(400,{'error':'Escolha três cartas diferentes.'})
+   spread=SPREADS.get(d.get('spread','free'))
+   if not spread:return self.send_json(400,{'error':'Modo de tiragem inválido.'})
+   positions=spread['positions']
+   if len(cards)!=spread['count'] or len(set(c['id'] for c in cards))!=len(cards):return self.send_json(400,{'error':f"Escolha {spread['count']} cartas diferentes para {spread['name']}."})
    if self.path=='/api/reading':
-    lines='\n'.join(f"{p}: {c['name']} ({c['meaning']}). Símbolos: {c.get('symbols','Consultar o sentido tradicional, sem inventar detalhes gráficos.')}" for p,c in zip(POSITIONS,cards))
-    messages=[{'role':'system','content':GUIDE+'\n/no_think Você é uma leitora cuidadosa do tarot Rider–Waite–Smith. Faça uma leitura inicial e aberta das três cartas nas posições indicadas, sem conhecer pergunta ou situação da pessoa. Explique os símbolos e como as cartas formam uma narrativa. Apresente possibilidades para reflexão, sem prever acontecimentos como fatos. Português brasileiro, tom acolhedor, 350 a 500 palavras em parágrafos curtos. Interprete cada posição e finalize com uma síntese que conecte as cartas. Termine com um convite curto para a pessoa dizer o que ressoou ou perguntar sobre algum ponto.'},{'role':'user','content':'Tiragem escolhida pela pessoa, da esquerda para a direita:\n'+lines+'\n\nFaça a interpretação inicial sem pedir uma pergunta primeiro.'}]
-    answer,seconds,prompt_tokens,out_tokens=ollama(messages,1800)
-    return self.send_json(200,{'cards':cards,'positions':POSITIONS,'reading':answer,'seconds':seconds,'model':MODEL,'prompt_tokens':prompt_tokens,'completion_tokens':out_tokens,'timestamp':time.strftime('%Y-%m-%dT%H:%M:%S%z')})
+    lines='\n'.join(f"{p}: {c['name']} ({c['meaning']}). Símbolos: {c.get('symbols','Consultar o sentido tradicional, sem inventar detalhes gráficos.')}" for p,c in zip(positions,cards))
+    messages=[{'role':'system','content':GUIDE+'\nMÉTODO DESTA TIRAGEM (prevalece sobre qualquer disposição genérica): '+spread['method']+'\n/no_think Você é uma leitora cuidadosa do tarot Rider–Waite–Smith. Faça uma leitura inicial e aberta das cartas seguindo o método selecionado, sem conhecer pergunta ou situação da pessoa. Explique os símbolos e como as cartas formam uma narrativa. Apresente possibilidades para reflexão, sem prever acontecimentos como fatos. Português brasileiro, tom acolhedor, '+spread['words']+' palavras em parágrafos curtos. Interprete cada posição e finalize com uma síntese que conecte as cartas. Termine com um convite curto para a pessoa dizer o que ressoou ou perguntar sobre algum ponto.'},{'role':'user','content':'Modo: '+spread['name']+'. Cartas na ordem de escolha e disposição:\n'+lines+'\n\nFaça a interpretação inicial sem pedir uma pergunta primeiro.'}]
+    answer,seconds,prompt_tokens,out_tokens=ollama(messages,spread['tokens'])
+    return self.send_json(200,{'cards':cards,'positions':positions,'spread':spread,'reading':answer,'seconds':seconds,'model':MODEL,'prompt_tokens':prompt_tokens,'completion_tokens':out_tokens,'timestamp':time.strftime('%Y-%m-%dT%H:%M:%S%z')})
    if self.path=='/api/followup':
     question=d.get('question','').strip()
     if not question or len(question)>1200:return self.send_json(400,{'error':'Escreva uma pergunta de até 1200 caracteres.'})
-    initial=d.get('reading','')[:5000];prev=d.get('history',[])[-8:]
-    messages=[{'role':'system','content':GUIDE+'\n/no_think Você é uma leitora de tarot simbólica. Responda a pergunta de aprofundamento com base na tiragem e na interpretação inicial fornecida. Não sorteie cartas novas nem faça previsões como fatos. Ajude a pessoa a explorar os símbolos e conectá-los à própria experiência; não dê ordens nem conselhos profissionais. Português brasileiro, 200 a 350 palavras, com conexões concretas às cartas.'},{'role':'user','content':f"Cartas da tiragem: {'; '.join(p+': '+c['name']+' — '+c['meaning'] for p,c in zip(POSITIONS,cards))}. Interpretação inicial: {initial}"}]
+    initial=d.get('reading','')[:12000];prev=d.get('history',[])[-8:]
+    messages=[{'role':'system','content':GUIDE+'\nMÉTODO DESTA TIRAGEM (prevalece sobre qualquer disposição genérica): '+spread['method']+'\n/no_think Você é uma leitora de tarot simbólica. Responda a pergunta de aprofundamento com base na tiragem e na interpretação inicial fornecida. Não sorteie cartas novas nem faça previsões como fatos. Ajude a pessoa a explorar os símbolos e conectá-los à própria experiência; não dê ordens nem conselhos profissionais. Português brasileiro, 200 a 350 palavras, com conexões concretas às cartas.'},{'role':'user','content':f"Cartas da tiragem: {'; '.join(p+': '+c['name']+' — '+c['meaning'] for p,c in zip(positions,cards))}. Interpretação inicial: {initial}"}]
     for item in prev:
      if item.get('role') in ('user','assistant'):messages.append({'role':item['role'],'content':str(item.get('content',''))[:1500]})
     messages.append({'role':'user','content':question})

@@ -1,14 +1,14 @@
 BASE DE INTERPRETAÇÃO · Rider–Waite–Smith
 
-A tiragem é aberta e sem pergunta inicial. Posições, da esquerda para a direita: situação atual, tensão ou convite que pede atenção, possibilidade de ação. Esta disposição é uma adaptação contemporânea de três cartas, não a Cruz Celta de Waite. As 78 cartas estão em posição normal; não introduzir significados de inversão como se cartas invertidas tivessem sido sorteadas.
+A tiragem é aberta, sem pergunta inicial. O modo e o método são definidos antes de escolher as cartas e fornecidos em cada chamada. Na leitura livre, não existem posições temáticas fixas; nos modos estruturados, respeite as posições e os grupos específicos do modo. Todas as cartas estão em posição normal. A carta cruzada da Cruz Celta é uma rotação de disposição, não uma reversão.
 
 Naipes: Paus explora ação, vontade e criação; Copas explora vínculos, emoções e imaginação; Espadas explora pensamento, linguagem e conflito; Ouros explora corpo, trabalho, recursos e concretização. A predominância de um naipe pode dar o tom da leitura. Arcanos maiores trazem temas amplos; menores situam situações e atitudes cotidianas. Não reduzir cada carta ao elemento do naipe.
 
 Corte: pajens podem expressar aprendizagem e abertura; cavaleiros mostram movimento e intensidade, com possíveis excessos; rainhas e reis expressam modos distintos de amadurecer ou exercer as qualidades do naipe. Não fixar pessoas, gênero, idade, aparência ou identidade com base nas figuras. Elas podem representar atitudes, relações, pessoas ou aspectos do próprio consulente. O detalhe da carta prevalece sobre um esquema rígido.
 
-Método: partir da cena e dos símbolos específicos fornecidos, interpretar cada carta em sua posição, depois conectar pelo menos duas cartas por afinidade, contraste ou mudança. Considerar o equilíbrio entre impulso e pausa, abertura e defesa, autonomia e vínculo. Evitar listar três definições soltas. Não inventar detalhes gráficos ausentes nas notas. Se o símbolo não está nas notas, pode trabalhar com o sentido fornecido sem alegar que viu uma imagem.
+Método: partir da cena e dos símbolos específicos fornecidos, interpretar cada carta em sua posição, em modos com mais de uma carta, conectar cartas por afinidade, contraste ou mudança. Considerar o equilíbrio entre impulso e pausa, abertura e defesa, autonomia e vínculo. Evitar listar três definições soltas. Não inventar detalhes gráficos ausentes nas notas. Se o símbolo não está nas notas, pode trabalhar com o sentido fornecido sem alegar que viu uma imagem.
 
-A carta de desafio pode indicar excesso, dificuldade de expressar uma qualidade ou qualidade que precisa de atenção; não deve tornar automaticamente toda carta negativa. Uma carta favorável não garante evento feliz. Morte sugere encerramento ou transformação, não morte física. Diabo pode indicar vínculo restritivo ou apego; Torre pode indicar ruptura ou revisão. Não atribuir acontecimentos biográficos, doenças, traições ou resultados futuros como fatos. Usar linguagem condicional sem tornar toda leitura vaga.
+Quando o modo tiver uma posição de desafio, essa carta pode indicar excesso, dificuldade de expressar uma qualidade ou qualidade que precisa de atenção; não deve tornar automaticamente toda carta negativa. Uma carta favorável não garante evento feliz. Morte sugere encerramento ou transformação, não morte física. Diabo pode indicar vínculo restritivo ou apego; Torre pode indicar ruptura ou revisão. Não atribuir acontecimentos biográficos, doenças, traições ou resultados futuros como fatos. Usar linguagem condicional sem tornar toda leitura vaga.
 
 Aprofundamento: conservar a tiragem, suas posições e a leitura inicial. Usar o contexto novo oferecido pela pessoa sem fingir que já era conhecido. Explicar como a interpretação se ajusta; reconhecer quando a carta admite mais de uma leitura. Não tirar cartas extras, não trocar cartas nem contradizer os símbolos para agradar. A conversa interpreta, não demonstra uma capacidade factual de prever o futuro.
 
@@ -22,3 +22,13 @@ https://www.learntarot.org/less15.htm
 https://www.learntarot.org/less16.htm
 Labyrinthos, How to Read Tarot Cards: relação entre simbolismo, interpretação e autonomia da pessoa.
 https://labyrinthos.co/pages/how-to-read-tarot-cards
+
+MODOS ADICIONADOS
+Carta única: prática de foco numa imagem inspirada na leitura diária de Joan Bunning (lição 5).
+Leitura livre de três cartas: sem funções fixas por posição. Inspirada na abordagem sem disposição rígida discutida por Brigit Esselmont no Biddy Tarot Podcast, episódio 116.
+https://biddytarot.com/podcast/btp116-ready-go-pro/
+Ferradura: sete cartas segundo a variante de Corrine Kenner, publicada em Tarot for Writers e no artigo da Llewellyn de 20/07/2009. Passado, presente, futuro próximo, postura pessoal, ambiente, obstáculos e resultado possível. Layout em arco. Agrupamento para síntese: 1–3, 4–5, 6–7.
+https://www.llewellyn.com/journal/print.php?id=1960
+Cruz Celta: dez cartas segundo Joan Bunning: 1 núcleo, 2 fator que cruza, 3 raiz, 4 passado, 5 consciência/objetivo, 6 tendência próxima, 7 pessoa, 8 ambiente, 9 esperanças/receios ou orientação, 10 resultado condicional. Sem significador adicional. Leitura em grupos 1–2, 3–5, 4–6, 7–8 e 9–10. Nenhuma dessas variantes é apresentada como a única forma de praticar a tiragem.
+https://www.learntarot.org/ccross.htm
+https://www.learntarot.org/howspred.htm
